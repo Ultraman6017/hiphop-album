@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIPHOP 收藏柜</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Cpath d='M16 4l3.6 7.3 8.1 1.2-5.9 5.7 1.4 8.1L16 23.1 8.8 26.3l1.4-8.1-5.9-5.7 8.1-1.2z' fill='%23f5c518'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230a0a0a'/%3E%3Cpath d='M90 22l20.2 41 45.3 6.6-32.8 32.1 7.7 45.3L90 122.2 49.6 146.9l7.7-45.3L24.5 69.6l45.3-6.6z' fill='%23f5c518'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ─── 主展示区（柜台模式） ─── -->
+    <main class="booth" id="booth">
+
+        <!-- 空状态 -->
+        <div class="empty-state" id="emptyState">
+            <button class="btn-add-big" id="btnAddEmpty">＋</button>
+            <p class="empty-hint">添加专辑</p>
+        </div>
+
+        <!-- 展示状态 -->
+        <div class="display-area" id="displayArea" style="display:none;">
+
+            <!-- 顶部栏 -->
+            <div class="top-bar">
+                <div class="collection-info">
+                    <span class="collection-icon">✦</span>
+                    <span id="collectionCount">共 0 张专辑</span>
+                    <span class="collection-badge" id="collectionBadge">0</span>
+                </div>
+                <button class="btn-add-small" id="btnAddSmall">＋ 添加</button>
+                <button class="btn-delete" id="btnDelete">🗑️</button>
+                <button class="btn-mode" id="btnMode">⊞</button>
+            </div>
+
+            <!-- 主体 -->
+            <div class="display-body">
+                <button class="nav-btn nav-prev" id="navPrev">‹</button>
+
+                <div class="album-stage slide-in" id="albumStage">
+                    <div class="album-frame" id="albumFrame">
+                        <img id="albumCover" src="" alt="专辑封面">
+                        <div class="cover-shine"></div>
+                    </div>
+
+                    <div class="album-info" id="albumInfo">
+                        <h2 class="album-name" id="albumName"></h2>
+                        <p class="album-artist" id="albumArtist"></p>
+                        <div class="album-meta-row">
+                            <span id="albumType"></span>
+                            <span class="meta-dot">·</span>
+                            <span id="albumYear"></span>
+                            <span class="meta-dot">·</span>
+                            <span id="albumCompany">未知</span>
+                        </div>
+                        <div class="album-stats" id="albumStats">
+                            <span class="stat-item"><span class="stat-icon">💬</span> <span id="statComments">--</span></span>
+                            <span class="stat-item"><span class="stat-icon">🔖</span> <span id="statSubs">--</span></span>
+                            <span class="stat-item"><span class="stat-icon">🔄</span> <span id="statShares">--</span></span>
+                        </div>
+                        <p class="album-desc" id="albumDesc"></p>
+                        <div class="album-tracklist" id="albumTracklist"></div>
+                    </div>
+                </div>
+
+                <button class="nav-btn nav-next" id="navNext">›</button>
+            </div>
+
+            <!-- 底部指示器 -->
+            <div class="dot-bar" id="dotBar"></div>
+        </div>
+    </main>
+
+    <!-- ─── 搜索弹窗 ─── -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-panel">
+            <div class="search-panel-header">
+                <h2>搜索专辑</h2>
+                <button class="search-close" id="searchClose">✕</button>
+            </div>
+            <div class="search-panel-body">
+                <div class="search-input-wrap">
+                    <input type="text" id="searchInput" placeholder="输入专辑名称或歌手..." autofocus>
+                    <button id="searchBtn">搜索</button>
+                </div>
+                <div class="search-tags">
+                    <span class="tag" data-k="hiphop">🔥 Hip-Hop</span>
+                    <span class="tag" data-k="说唱">🎤 说唱</span>
+                    <span class="tag" data-k="rap">⚡ Rap</span>
+                    <span class="tag" data-k="trap">💎 Trap</span>
+                    <span class="tag" data-k="JAY">🏆 周杰伦</span>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <div class="search-hint">输入关键词开始搜索</div>
+                </div>
+                <div class="search-loading" id="searchLoading">搜索中...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
